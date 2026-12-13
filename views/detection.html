@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid2">
+  <div class="card"><h3>Detection Rules</h3>
+    <table><thead><tr><th>Rule</th><th>Type</th><th>Threshold</th><th>Window</th><th>Severity</th><th>Enabled</th></tr></thead><tbody>
+    {% for r in rules %}
+    <tr class="mono"><td>{{ r.display_name }}</td><td>{{ r.event_type }}</td><td>{{ r.threshold }}</td><td>{{ r.time_window_minutes }} min</td>
+      <td><span class="pill {{ r.severity }}">{{ r.severity }}</span></td>
+      <td>{{ '✓' if r.enabled else '✗' }}</td></tr>
+    {% endfor %}
+    </tbody></table>
+  </div>
+  <div class="card"><h3>Engine Controls</h3>
+    <p>Run the sliding-window threat detection engine over all stored security events. New alerts are created and linked to triggering events.</p>
+    <button class="btn pri" onclick="runDetect()">Run Detection Now</button>
+    <div id="det-result" style="margin-top:8px"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function runDetect(){
+  const r=await api('/api/run-detection',{});
+  $('#det-result').innerHTML=`<div class="card"><div class="sub">Scanned ${r.data.events_scanned} events &bull; ${r.data.rules_evaluated} rules &bull; ${r.data.alerts_created} new alerts</div></div>`;
+  setTimeout(()=>location.reload(), 800);
+}
+</script>
+{% endblock %}

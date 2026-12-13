@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid2">
+  <div class="card"><h3>Add User</h3>
+    <input class="search" id="nu" placeholder="username" style="max-width:none"><br><br>
+    <input class="search" id="np" type="password" placeholder="password (12+ chars)" style="max-width:none"><br><br>
+    <select class="btn" id="nr"><option>analyst</option><option>admin</option></select>
+    <button class="btn pri" onclick="addUser()">Create</button>
+    <p id="msg" class="err"></p>
+  </div>
+  <div class="card"><h3>Accounts</h3>
+    <table><thead><tr><th>User</th><th>Role</th><th>Failed</th><th>Status</th><th></th></tr></thead><tbody id="ut"></tbody></table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function lu(){
+  const r=await api('/api/users');
+  $('#ut').innerHTML=r.map(u=>`<tr>
+    <td>${esc(u.username)}</td><td>${esc(u.role)}</td><td>${u.fails}</td>
+    <td>${u.locked?'<span class="pill CRITICAL">LOCKED</span>':'<span class="ok">Active</span>'}</td>
+    <td>${u.locked?`<button class="btn sm" onclick="api('/api/users/'+${u.id}+'/unlock',{}).then(lu)">Unlock</button> `:''}
+    ${u.username!=='admin'?`<button class="btn sm danger" onclick="if(confirm('Delete this user?'))api('/api/users/'+${u.id}+'/delete',{}).then(lu)">Delete</button>`:''}</td>
+  </tr>`).join('');
+}
+async function addUser(){
+  const r=await api('/api/users',{username:$('#nu').value,password:$('#np').value,role:$('#nr').value});
+  $('#msg').textContent=r.error||'';
+  if(r.ok){$('#nu').value=$('#np').value=''}lu();
+}
+lu();
+</script>
+{% endblock %}

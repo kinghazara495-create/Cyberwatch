@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h3>Alert Triage Queue
+  <select id="f" class="btn" style="float:right"><option value="">All</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select>
+</h3>
+<table><thead><tr><th>Severity</th><th>Alert</th><th>Source</th><th>Target</th><th>DREAD Risk /10</th><th>Status</th><th>Assignee</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function ld(){
+  const s=$('#f').value;
+  const r=await api('/api/alerts'+(s?'?severity='+s:''));
+  $('#tb').innerHTML=r.map(a=>
+    `<tr>
+      <td><span class="pill ${esc(a.severity)}">${esc(a.severity)}</span></td>
+      <td>${esc(a.name)}</td>
+      <td class="mono">${esc(a.src_ip)}</td>
+      <td class="mono">${esc(a.target||'—')}</td>${riskCell(a)}
+      <td>${esc(a.status)}</td>
+      <td>${esc(a.assignee)||'<span style="color:var(--mut)">—</span>'}</td>
+      <td>
+        ${a.status==='Firewall Blocked'?'':`<button class="btn sm" data-block-ip="${esc(a.src_ip)}">Block IP</button>`}
+        <a class="btn sm" href="/investigation/${a.id}">Investigate</a>
+      </td>
+    </tr>`).join('');
+}
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('[data-block-ip]');if(b)blockIp(b.getAttribute('data-block-ip'));});
+$('#f').onchange=ld; ld();
+</script>
+{% endblock %}

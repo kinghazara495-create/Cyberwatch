@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid5">
+  <div class="card"><h3>Overall Security Score</h3><div id="k1"></div><span class="pill ok" id="risk" style="color:var(--green);border-color:var(--green)">LOW RISK</span></div>
+  <div class="card"><h3>Events Processed (24H)</h3><div class="big mono" id="k2">–</div><div id="k2c"></div></div>
+  <div class="card"><h3>Active Alerts</h3><div class="big" id="k3">–</div><div id="k3p"></div></div>
+  <div class="card"><h3>Auto-Mitigated Threats</h3><div class="big" id="k4">–</div><div class="sub">Threats quarantined</div></div>
+  <div class="card"><h3>Endpoint Coverage</h3><div id="k5"></div></div>
+</div>
+<div class="grid2">
+  <div class="card"><h3>Live Global Threat Intel &amp; Network Flow</h3>
+    <div class="mapwrap"><div id="map"></div>
+      <div class="ov g">🛡 MITIGATED BRUTE FORCE<br><span class="mono" id="ovg">–</span></div>
+      <div class="ov r">⚠ ACTIVE PORT SCAN DETECTED – BLOCKED<br><span class="mono" id="ovr">–</span></div>
+    </div>
+  </div>
+  <div class="card"><h3>AI Anomaly Detection &amp; Behavioral Analysis
+    <span class="tabs"><button class="on" data-m="h">Heuristics</button><button data-m="n">Network</button></span>
+  </h3><div id="ch"></div><div class="insight" id="ins"></div><div id="radar"></div></div>
+</div>
+<div class="grid2">
+  <div class="card"><h3>Live Incident &amp; Alert Stream <button class="btn sm" style="float:right" onclick="simulate()">+ Simulate Threat IP</button></h3>
+    <table><thead><tr><th>Severity</th><th>Alert</th><th>Source → Target</th><th>DREAD Risk /10</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+  <div class="card"><h3>Automated Mitigation Playbook</h3><b id="pbn"></b><div id="pb"></div><div class="chips" id="pbl"></div></div>
+</div>
+{% endblock %}{% block scripts %}<script src="/static/js/dashboard.js"></script>{% endblock %}

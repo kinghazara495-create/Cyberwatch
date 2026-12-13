@@ -1,0 +1,50 @@
+/* Responsive rules for CYBERWATCH */
+
+@media (max-width: 1200px) {
+  .grid-6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+  }
+  .main-wrapper {
+    margin-left: 0;
+  }
+  .menu-toggle-btn {
+    display: inline-flex;
+  }
+  .topbar-clock {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-6 {
+    grid-template-columns: 1fr;
+  }
+  .topbar {
+    padding: 0 16px;
+  }
+  .content-area {
+    padding: 16px;
+  }
+  .demo-pill span {
+    display: none;
+  }
+}

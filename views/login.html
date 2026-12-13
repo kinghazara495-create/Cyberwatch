@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Login — {{ app_name }} SOC</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head><body>
+<form class="card login" method="post">
+  <h2 style="color:var(--cyan)">🛡 {{ app_name }} SOC</h2>
+  <div class="sub">Zero-trust analyst sign-in</div><br>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input name="username" placeholder="Username" required autofocus>
+  <input name="password" type="password" placeholder="Password" required>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <button class="btn pri" style="width:100%">Sign in</button>
+  {% if demo_mode %}<div class="sub" style="margin-top:8px">Local demonstration mode only. Demo accounts must never be used on a public deployment.</div>{% endif %}
+</form>
+</body></html>

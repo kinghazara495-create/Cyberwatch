@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h3>Real-Time Telemetry &amp; Syslog Stream</h3>
+  <table><thead><tr><th>UTC</th><th>Source IP</th><th>Username</th><th>Event Type</th><th>Result</th><th>Severity</th><th>Description</th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+let rows=[];
+function draw(q){
+  q=q.toLowerCase();
+  $('#tb').innerHTML=rows.filter(e=>(e.ip_address+e.username+e.event_type+e.result+e.description).toLowerCase().includes(q))
+    .map(e=>`<tr class="mono"><td>${esc(e.ts)}</td><td>${esc(e.ip_address)}</td><td>${esc(e.username)}</td><td>${esc(e.event_type)}</td><td>${esc(e.result)}</td><td><span class="pill ${esc(e.severity)}">${esc(e.severity)}</span></td><td>${esc(e.description)}</td></tr>`).join('');
+}
+(async()=>{
+  rows=await api('/api/events');
+  const q=new URLSearchParams(location.search).get('q')||'';
+  $('#gsearch').value=q; draw(q);
+  $('#gsearch').addEventListener('input',e=>draw(e.target.value));
+  setInterval(async()=>{rows=await api('/api/events');draw($('#gsearch').value);},5000);
+})();
+</script>
+{% endblock %}

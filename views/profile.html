@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid2">
+  <div class="card"><h3>Profile</h3>
+    <form method="post" action="/profile">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="update_profile">
+      <input name="full_name" placeholder="Full name" value="{{ user.full_name or '' }}" required>
+      <input name="email" placeholder="Email" value="{{ user.email or '' }}" required>
+      <button class="btn pri" style="width:100%">Update Profile</button>
+    </form>
+  </div>
+  <div class="card"><h3>Change Password</h3>
+    <form method="post" action="/profile">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="change_password">
+      <input name="current_password" type="password" placeholder="Current password" required>
+      <input name="new_password" type="password" placeholder="New password (8+)" required>
+      <input name="confirm_password" type="password" placeholder="Confirm new password" required>
+      <button class="btn pri" style="width:100%">Change Password</button>
+    </form>
+  </div>
+  <div class="card"><h3>Account</h3>
+    <table><tr><td>Username</td><td class="mono">{{ user.username }}</td></tr>
+    <tr><td>Role</td><td>{{ user.role }}</td></tr>
+    <tr><td>Created</td><td class="mono">{{ user.created_at }}</td></tr>
+    <tr><td>Last login</td><td class="mono">{{ user.last_login or '—' }}</td></tr></table>
+  </div>
+</div>
+{% endblock %}

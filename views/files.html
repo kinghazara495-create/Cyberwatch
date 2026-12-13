@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid2">
+  <div class="card"><h3>File Manager</h3>
+    <div class="dropzone">
+      <input type="file" id="fileInput" style="margin:8px 0"><br>
+      <button class="btn sm" id="upBtn">⇧ Upload File</button>
+      <div class="sub">Allowed: txt, log, csv, json, pcap, xml, pdf, png, py, sh (max 25 MB)</div>
+    </div>
+    <h4 style="margin:6px 0 4px">Uploaded Files</h4>
+    <div id="files-list"></div>
+  </div>
+  <div class="card"><h3>How to use</h3>
+    <ul>
+      <li>Upload PCAP/log/JSON evidence captured from the network.</li>
+      <li>Download files back to your workstation for offline analysis.</li>
+      <li>Delete files when no longer needed.</li>
+      <li>All uploads are recorded in the audit log.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/files.js"></script>{% endblock %}

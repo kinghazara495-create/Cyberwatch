@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ app_name }} SOC — {{ page or 'login' }}</title>
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-csrf="{{ csrf_token() }}" data-page="{{ page }}">
+<nav class="side">
+  <div class="brand">🛡 {{ app_name }} SOC</div>
+  {% for p,l in nav_items %}
+    <a href="/{{ p }}" class="{{ 'on' if page==p }}">{{ l }}
+      {% if p=='alerts' %}<span class="badge" id="unread">—</span>{% endif %}
+    </a>
+  {% endfor %}
+  <form method="post" action="/logout" style="margin-top:auto"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn" type="submit">Logout</button></form>
+  <div class="copilot-card" onclick="openCopilot()"><b>CYBERWATCH AI COPILOT</b><br><small>● ONLINE · 24/7</small></div>
+</nav>
+<main class="main">
+  <div class="top">
+    <div class="status">
+      <span class="dot"></span>
+      <div><b class="ok">SOC STATUS: OPERATIONAL</b><br>
+      <span class="mono" id="eps">-- EPS</span> · 0 BREACHES · User: <span class="mono">{{ current_user.username if current_user else 'guest' }}</span></div>
+    </div>
+    <input class="search" id="gsearch" placeholder="Search IPs, CVEs, hosts…  Ctrl+K">
+    <button class="btn pri" onclick="newScan()" id="scanbtn">⟳ New Scan</button>
+    <a class="btn" href="/api/export">⇩ Export Report</a>
+    <a class="btn" href="/api/export-encrypted">🔒 Encrypted</a>
+  </div>
+  {% set flash_colors = {'danger':'var(--red)','warning':'var(--amber)','success':'var(--green)'} %}
+  {% if flashes and flashes.length %}
+      <div class="grid2" style="margin-bottom:10px">
+        {% for cat, msg in flashes %}
+          <div class="card" style="border-color:{{ flash_colors[cat] or 'var(--cyan)' }}">
+            <div style="color:{{ flash_colors[cat] or 'var(--cyan)' }}">{{ msg }}</div>
+          </div>
+        {% endfor %}
+      </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<aside class="drawer" id="drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <b>AI Copilot</b>
+    <button class="btn sm" onclick="document.getElementById('drawer').classList.remove('open')">✕</button>
+  </div>
+  <div id="chat"><p>Paste an IPv4 address or ask about alerts.</p></div>
+  <input class="search" id="cin" style="max-width:none" placeholder="Ask…" onkeydown="if(event.key==='Enter')ask()">
+</aside>
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/vendor/apexcharts.min.js"></script>
+<script src="/static/js/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

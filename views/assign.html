@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid2">
+  <div class="card"><h3>Assign Alerts to Analysts</h3>
+    <table><thead><tr><th>Alert</th><th>Source → Target</th><th>DREAD Risk /10</th><th>Assigned to</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+  <div class="card"><h3>Analysts</h3><div id="users"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+let users=[];
+async function ld(){
+  users=(await api('/api/analysts')).map(u=>u.username);
+  const r=await api('/api/alerts');
+  $('#tb').innerHTML=r.filter(a=>!a.done).map(a=>`<tr>
+    <td><span class="pill ${esc(a.severity)}">${esc(a.severity)}</span> ${esc(a.name)}</td>
+    <td class="mono">${esc(a.src_ip)} → ${esc(a.target||'—')}</td>${riskCell(a)}
+    <td><select class="btn" onchange="api('/api/alerts/'+${a.id}+'/assign',{user:this.value}).then(ld)">
+      <option value="">— unassigned —</option>${users.map(u=>`<option ${u===a.assignee?'selected':''}>${esc(u)}</option>`).join('')}
+    </select></td>
+  </tr>`).join('');
+  $('#users').innerHTML=users.map(u=>`<span class="pill">${esc(u)}</span>`).join('');
+}
+ld();
+</script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h3>SOAR Policy Manager (Admin)</h3>
+<table><thead><tr><th>Rule</th><th>Action</th><th>Enabled</th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function ld(){
+  const r=await api('/api/policies');
+  $('#tb').innerHTML=r.map(p=>`<tr><td>${esc(p.name)}</td><td class="mono">${esc(p.action)}</td><td><button class="btn sm" onclick="api('/api/policies/'+${p.id}+'/toggle',{}).then(ld)">${p.enabled?'● ON':'○ OFF'}</button></td></tr>`).join('');
+}
+ld();
+</script>
+{% endblock %}

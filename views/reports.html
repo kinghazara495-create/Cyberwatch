@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h3>Compliance &amp; Audit Reporting</h3>
+  <form>
+    <label>From</label> <input type="date" name="start_date" value="{{ filters.start_date }}">
+    <label>To</label> <input type="date" name="end_date" value="{{ filters.end_date }}">
+    <button class="btn pri" type="submit">Filter</button>
+    <a class="btn" href="/api/export">⇩ CSV Report</a>
+    <a class="btn" href="/api/export-encrypted">🔒 Encrypted Report</a>
+    <a class="btn pri" href="/api/chart-data" target="_blank">Chart Data (JSON)</a>
+  </form>
+</div>
+<div class="card"><h3>Executive Summary</h3>
+  <table><tr><th>Metric</th><th class="mono">Count</th></tr>
+  <tr><td>Total Security Events</td><td class="mono">{{ stats.total_events }}</td></tr>
+  <tr><td>Successful Logins</td><td class="mono">{{ stats.successful_logins }}</td></tr>
+  <tr><td>Failed Logins</td><td class="mono">{{ stats.failed_logins }}</td></tr>
+  <tr><td>Access Denied</td><td class="mono">{{ stats.access_denied }}</td></tr>
+  <tr><td>Suspicious Activities</td><td class="mono">{{ stats.suspicious_activities }}</td></tr>
+  <tr><td>Total Alerts</td><td class="mono">{{ stats.total_alerts }}</td></tr>
+  <tr><td>High Severity</td><td class="mono">{{ stats.high_severity_alerts }}</td></tr>
+  <tr><td>Open Alerts</td><td class="mono">{{ stats.open_alerts }}</td></tr>
+  <tr><td>Resolved Alerts</td><td class="mono">{{ stats.resolved_alerts }}</td></tr>
+  </table>
+</div>
+{% endblock %}

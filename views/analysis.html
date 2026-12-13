@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid2">
+  <div class="card"><h3>IP Reputation &amp; Forensic Lookup</h3>
+    <input class="search" id="ip" placeholder="e.g. 185.220.101.5" style="max-width:none"><br><br>
+    <button class="btn pri" onclick="look()">Lookup</button>
+    <pre class="mono" id="out"></pre>
+  </div>
+  <div class="card"><h3>TTP Distribution</h3><div id="rd"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function look(){
+  const d=await api('/api/lookup/'+encodeURIComponent($('#ip').value.trim()||'185.220.101.5'));
+  $('#out').textContent=d.error?'Invalid IP':`IP: ${d.ip}\nCity: ${d.city} (${d.lat}, ${d.lon})\nASN: ${d.asn}\nAbuse score: ${d.abuse_score}/100\nMITRE: ${d.mitre}\nBlocked: ${d.blocked}\nAlerts: ${d.alerts}\nEvents: ${d.events}`;
+}
+look();
+new ApexCharts($('#rd'),{chart:{type:'radar',height:300,background:'transparent'},theme:{mode:'dark'},series:[{name:'TTP',data:[70,45,60,80,35,55]}],
+ plotOptions:{radar:{size:110,polygons:{strokeColors:'#1e3a5f',connectorColors:'#1e3a5f',fill:{colors:['#0e1830','#0b1426']}}}},yaxis:{show:false},markers:{size:3},labels:['Initial Access','Execution','Persistence','Priv Esc','Exfil','C2'],colors:['#22d3ee']}).render();
+</script>
+{% endblock %}

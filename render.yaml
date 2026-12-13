@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: cyberwatch-soc-api
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_PATH
+        value: /var/data/cyberwatch.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: INSTANCE_FOLDER
+        value: /var/data/instance
+      - key: DEMO_MODE
+        value: "false"
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: NODE_DEBUG_MODE
+        value: "false"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SESSION_HOURS
+        value: "4"
+      - key: MAX_FAILED_LOGINS
+        value: "5"
+      - key: LOCKOUT_MINUTES
+        value: "15"
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: cyberwatch-data
+      mountPath: /var/data
+      sizeGB: 1

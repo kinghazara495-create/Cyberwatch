@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h3>Detection Rules &amp; System Settings</h3>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="update_rules">
+    <table><thead><tr><th>Rule</th><th>Threshold</th><th>Window (min)</th><th>Severity</th><th>Enabled</th></tr></thead><tbody>
+    {% for r in rules %}
+    <tr>
+      <td><input type="hidden" name="rule_id" value="{{ r.id }}">{{ r.display_name }}</td>
+      <td><input name="threshold_{{ r.id }}" value="{{ r.threshold }}" style="width:60px"></td>
+      <td><input name="window_{{ r.id }}" value="{{ r.time_window_minutes }}" style="width:60px"></td>
+      <td><select name="severity_{{ r.id }}">
+        <option value="LOW" {{ 'selected' if r.severity=='LOW' }}>LOW</option>
+        <option value="MEDIUM" {{ 'selected' if r.severity=='MEDIUM' }}>MEDIUM</option>
+        <option value="HIGH" {{ 'selected' if r.severity=='HIGH' }}>HIGH</option>
+        <option value="CRITICAL" {{ 'selected' if r.severity=='CRITICAL' }}>CRITICAL</option>
+      </select></td>
+      <td><input type="checkbox" name="enabled_{{ r.id }}" value="1" {{ 'checked' if r.enabled }}></td>
+    </tr>
+    {% endfor %}
+    </tbody></table>
+    <button class="btn pri" style="margin-top:8px">Update Rules</button>
+  </form>
+</div>
+<div class="grid2">
+  <div class="card"><h3>Quick Actions</h3>
+    <form method="post" style="display:inline">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="run_detection">
+      <button class="btn pri">Run Threat Detection Engine</button>
+    </form>&nbsp;
+    <form method="post" style="display:inline" onsubmit="return confirm('Purge all events and alerts?')">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="purge_logs">
+      <button class="btn danger" style="margin-left:6px">Purge Logs</button>
+    </form>
+  </div>
+  <div class="card"><h3>Recent Audit Log</h3>
+    <table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody>
+    {% for a in audits %}
+    <tr class="mono"><td>{{ a.time }}</td><td>{{ a.username }}</td><td>{{ a.action }}</td><td>{{ a.details }}</td></tr>
+    {% else %}
+    <tr><td colspan=4 class="empty">No audit entries.</td></tr>
+    {% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{% endblock %}

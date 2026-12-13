@@ -1,0 +1,11 @@
+[build]
+  publish = "netlify-public"
+
+# Netlify is the public HTTPS entry point. The Node/SQLite app runs on the
+# persistent Render service and is reverse-proxied through this Netlify domain.
+# If Render gives your service a different hostname, update this destination.
+[[redirects]]
+  from = "/*"
+  to = "https://cyberwatch-soc-api.onrender.com/:splat"
+  status = 200
+  force = true
